@@ -1,0 +1,16 @@
+{
+  "total_documents": 47,
+  "total_chunks": 167,
+  "avg_chunks_per_doc": 3.5531914893617023,
+  "avg_content_length": 3063.808510638298,
+  "categories": {
+    "其他": 3,
+    "项目信息": 4,
+    "公告通知": 1,
+    "申请指南": 39
+  },
+  "years": {
+    "2025": 40
+  },
+  "processed_at": "2025-08-17T20:39:47.864463"
+}

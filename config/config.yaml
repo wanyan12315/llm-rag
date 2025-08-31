@@ -1,0 +1,81 @@
+# LLM RAG Project Configuration
+
+# API Keys (set these as environment variables for security)
+api_keys:
+  kimi_api_key: ""
+  siliconflow_api_key: ""
+
+# Embedding Configuration
+embedding:
+  provider: "siliconflow"
+  model: "BAAI/bge-large-zh-v1.5"
+  api_base: "https://api.siliconflow.cn/v1"
+  dimension: 1024
+  batch_size: 32
+  max_retries: 3
+
+# LLM Configuration
+llm:
+  provider: "kimi"
+  model: "moonshot-v1-8k"
+  api_base: "https://api.moonshot.cn/v1"
+  max_tokens: 4096
+  temperature: 0.7
+  max_retries: 3
+
+# Milvus Configuration
+milvus:
+  host: "localhost"
+  port: 19530
+  collection_name: "document_collection"
+  index_type: "IVF_FLAT"
+  metric_type: "COSINE"  # 使用余弦相似度
+  nlist: 1024
+  search_params:
+    nprobe: 16
+
+# Document Processing
+document:
+  chunk_size: 512
+  chunk_overlap: 50
+  supported_formats: [".pdf", ".txt", ".md", ".docx"]
+  max_file_size: 10485760  # 10MB in bytes
+
+# Retrieval Configuration
+retrieval:
+  top_k: 5
+  similarity_threshold: 0.01  # 针对余弦相似度调整，实际分数范围0.01-0.02
+  dense_weight: 0.7
+  sparse_weight: 0.3
+  rerank: true
+  rerank_method: "hybrid"  # 可选: "bm25", "embedding", "hybrid"
+  rerank_weights:
+    bm25_weight: 0.4
+    embedding_weight: 0.4
+    cross_encoder_weight: 0.2
+  bm25_params:
+    k1: 1.2
+    b: 0.75
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  title: "LLM RAG API"
+  description: "智能问答系统API"
+  version: "1.0.0"
+
+# Web Configuration
+web:
+  title: "智能问答系统"
+  max_upload_size: 10485760  # 10MB
+  page_config:
+    page_title: "LLM RAG"
+    layout: "wide"
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {name}:{function}:{line} - {message}"
+  rotation: "1 week"
+  retention: "1 month"
